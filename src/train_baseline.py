@@ -1,9 +1,10 @@
 import pandas as pd
+import joblib
 
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.metrics import classification_report
 
 imdbData = pd.read_csv("data/IMDB Dataset.csv")
 imdbReview_train, imdbReview_test, imdbSentiment_train, imdbSentiment_test = train_test_split(imdbData["review"], imdbData["sentiment"], test_size=0.2, random_state=42, stratify=imdbData["sentiment"])
@@ -28,5 +29,15 @@ logisticModel = LogisticRegression(
 logisticModel.fit(tfidf_imdbReview_train, imdbSentiment_train) 
 predictions = logisticModel.predict(tfidf_imdbReview_test) 
 
-print("Accuracy: ", accuracy_score(imdbSentiment_test, predictions)) 
-print(classification_report(imdbSentiment_test, predictions)) #A report with precision, recall, f1-score and support
+fullBaselineReport = classification_report(imdbSentiment_test, predictions)
+print(fullBaselineReport) #A full report with precision, recall, f1-score and support
+
+joblib.dump(logisticModel, "models/baseline_model.pkl" )
+joblib.dump(vectorizer, "models/tfidf_vectorizer.pkl")
+
+testData = pd.DataFrame({
+    "review": imdbReview_test,
+    "sentiment": imdbSentiment_test   
+})
+
+testData.to_csv("data/Test IMDB Dataset.csv")
