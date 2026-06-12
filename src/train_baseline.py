@@ -29,6 +29,8 @@ logisticModel.fit(tfidf_imdbReview_train, imdbSentiment_train)
 predictions = logisticModel.predict(tfidf_imdbReview_test) 
 
 fullBaselineReport = classification_report(imdbSentiment_test, predictions)
+print("Full Baseline Report: \n")
+print(fullBaselineReport)
 
 joblib.dump(logisticModel, "models/baseline_model.pkl" )
 joblib.dump(vectorizer, "models/tfidf_vectorizer.pkl")

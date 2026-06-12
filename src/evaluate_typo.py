@@ -13,7 +13,7 @@ imdbReviews = testImdbData["review"].values
         
 def randomTypos(reviews):
     corruptedReview = []
-    random.seed = 42
+    random.seed(42)
     for review in reviews:
         words = review.split()
         newSentence = []
